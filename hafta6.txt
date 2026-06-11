@@ -1,0 +1,53 @@
+class hesap_makinesi:
+
+    def __init__(self,sayi1,sayi2):
+        self.sayi1= sayi1
+        self.sayi2= sayi2
+        self.memory= []
+
+    def topla(self):
+        sonuc = self.sayi1+self.sayi2
+        self.memory.append(sonuc)
+        return sonuc
+
+    def carp(self):
+        sonuc = self.sayi1*self.sayi2
+        self.memory.append(sonuc)
+        return sonuc
+
+    def bolme(self):
+        sonuc = self.sayi1/self.sayi2
+        self.memory.append(sonuc)
+        return sonuc
+
+    def cikart(self):
+        sonuc = self.sayi1-self.sayi2
+        self.memory.append(sonuc)
+        return sonuc
+    
+    def yazdir(self,n):
+        a=self.sayi1
+        b=self.sayi2
+        for i in range(1,n):
+            r=a*(b+1)
+            sonuc="{}X{}={}".format(a,b+1,r)
+            print(sonuc,"\n")
+        
+    def carpimtablosu(self):
+
+        for j in range(0,self.sayi2+1):
+            z = self.sayi1*j
+            print(f"{self.sayi1}*{j}",z)
+
+
+a = hesap_makinesi(6,9)
+
+acarpimtablosu = a.carpimtablosu()
+print(acarpimtablosu)
+
+atoplam = a.topla()
+acarp = a.carp()
+
+print(atoplam)
+print(acarp)
+print(a.memory)
